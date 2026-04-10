@@ -1,10 +1,10 @@
 import {useNavigate} from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const Home = () => {
     const navigate = useNavigate();
     
-    const {lista, setLista} = useState([]);
+    const [lista, setLista] = useState([]);
 
     function remover(nome) {
         const lista = JSON.parse(localStorage.getItem('lista')) || [];
@@ -12,12 +12,9 @@ const Home = () => {
         localStorage.setItem('lista',lista.filter(tarefa => tarefa.nome != nome));
     }
 
-    function deletar() {
-
-    }
-
     useEffect(() => {
-
+        const lista = JSON.parse(localStorage.getItem('lista')) || [];
+        setLista(lista);
     });
 
     return (
@@ -28,8 +25,11 @@ const Home = () => {
             <button onClick={() => navigate('/form')}>Adicionar</button>
 
             <ul>
-                {itens.map(tarefa => (
-                    <li>${tarefa.nome}</li>
+                {lista.map(tarefa => (
+                    <li>
+                        {tarefa.nome}
+                        <button onClick={remover(tarefa.nome)}>Deletar</button>
+                    </li>
                 ))}
             </ul>
         </div>
